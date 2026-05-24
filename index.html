@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Aventura do Joaquim - 2 Anos | Convite Especial</title>
+    
+    <!-- Meta tags SEO -->
+    <meta name="description" content="Você foi convidado para a grande aventura na selva do Joaquim! Venha comemorar os 2 anos do nosso pequeno explorador no Safari Disney.">
+    <meta name="theme-color" content="#143022">
+    
+    <!-- Google Fonts Premium -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;700;800&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Folha de Estilos -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- INTRO CINEMATOGRÁFICA (TELA CHEIA) -->
+    <div id="intro-screen" class="intro-screen">
+        <!-- Overlay com Iluminação Radial e Fundo Foliagem Estilizado -->
+        <div class="intro-bg-glow"></div>
+        
+        <!-- Folhas Tropicais Decorativas com Desfoque Leve na Intro -->
+        <div class="intro-leaf intro-leaf-left">
+            <svg viewBox="0 0 100 100" fill="currentColor">
+                <path d="M10,90 C30,90 80,70 90,10 C80,30 40,30 20,60 C15,68 12,78 10,90 Z" />
+                <path d="M25,55 C40,40 60,30 80,18 C70,30 50,45 35,62" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none" />
+                <path d="M35,45 C50,35 65,30 75,22 C65,30 50,40 42,50" stroke="currentColor" stroke-width="1" stroke-linecap="round" fill="none" />
+            </svg>
+        </div>
+        <div class="intro-leaf intro-leaf-right">
+            <svg viewBox="0 0 100 100" fill="currentColor">
+                <path d="M90,90 C70,90 20,70 10,10 C20,30 60,30 80,60 C85,68 88,78 90,90 Z" />
+                <path d="M75,55 C60,40 40,30 20,18 C30,30 50,45 65,62" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none" />
+                <path d="M65,45 C50,35 35,30 25,22 C35,30 50,40 58,50" stroke="currentColor" stroke-width="1" stroke-linecap="round" fill="none" />
+            </svg>
+        </div>
+
+        <div class="intro-content">
+            <!-- Letra "J" Mágica e Cinematográfica -->
+            <div class="magical-letter-container">
+                <span class="magical-letter">J</span>
+                <div class="letter-glow"></div>
+            </div>
+            
+            <!-- Texto Minimalista -->
+            <p class="intro-tagline">Prepare-se para a Aventura...</p>
+            
+            <!-- Loading Sofisticado e Minimalista -->
+            <div class="loader-container">
+                <div class="loader-track">
+                    <div class="loader-bar" id="loader-bar"></div>
+                </div>
+                <span class="loader-percentage" id="loader-percentage">0%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTEÚDO PRINCIPAL (CONVITE) -->
+    <div id="main-content" class="main-content hidden">
+        
+        <!-- ELEMENTOS DECORATIVOS PARALLAX (FOLHAS TROPICAIS LATERAIS) -->
+        <div class="parallax-leaf leaf-top-left" data-speed="-2">
+            <!-- SVG Costela de Adão (Monstera) com recortes realistas -->
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50 5C25.1 5 5 25.1 5 50C5 71.4 19.9 89.3 40 93.9V74.7C33.7 73.1 29 67.4 29 60.5C29 55.4 31.8 50.9 36 48.6V39C30 40.7 25 46.3 25 53C25 55.4 25.7 57.7 26.8 59.7L18.2 55.4C16.8 51.5 16 47.4 16 43C16 31.4 23.2 21.5 33.3 17.7L31 28.5C34.7 29.5 38 31.6 40.5 34.6V19.4C43.5 17.5 47.1 16.3 51 16.1V34.5C53.7 34.7 56.2 35.8 58.2 37.5L64.2 23.5C67.6 25.6 70.6 28.5 72.7 31.8L59.7 37.8C61.4 39.8 62.5 42.3 62.7 45H81.1C80.9 48.9 79.7 52.5 77.8 55.5V40.5C74.8 43 72.7 46.3 71.7 50L82.5 47.7C78.7 57.8 68.8 65 57.2 65C52.8 65 48.7 64.2 44.8 62.8L40.5 71.4C42.5 72.5 44.8 73.2 47.2 73.2C53.9 73.2 59.5 68.2 61.2 62.2H70.6C68.3 66.4 63.8 69.2 58.7 69.2C51.8 69.2 46.1 64.5 44.5 58.2H25.3C29.9 78.3 47.8 93.2 69.2 93.2C94.1 93.2 114.2 73.1 114.2 48.2C114.2 23.3 94.1 3.2 69.2 3.2C62.8 3.2 56.3 3.8 50 5Z" fill="url(#grad-leaf-left)" />
+                <defs>
+                    <linearGradient id="grad-leaf-left" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#3c7043" stop-opacity="0.85"/>
+                        <stop offset="100%" stop-color="#143022" stop-opacity="0.95"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+        
+        <div class="parallax-leaf leaf-mid-right" data-speed="1.5">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50 95C74.9 95 95 74.9 95 50C95 28.6 80.1 10.7 60 6.1V25.3C66.3 26.9 71 32.6 71 39.5C71 44.6 68.2 49.1 64 51.4V61C70 59.3 75 53.7 75 47C75 44.6 74.3 42.3 73.2 40.3L81.8 44.6C83.2 48.5 84 52.6 84 57C84 68.6 76.8 78.5 66.7 82.3L69 71.5C65.3 70.5 62 68.4 59.5 65.4V80.6C56.5 82.5 52.9 83.7 49 83.9V65.5C46.3 65.3 43.8 64.2 41.8 62.5L35.8 76.5C32.4 74.4 29.4 71.5 27.3 68.2L40.3 62.2C38.6 60.2 37.5 57.7 37.3 55H18.9C19.1 51.1 20.3 47.5 22.2 44.5V59.5C25.2 57 27.3 53.7 28.3 50L17.5 52.3C21.3 42.2 31.2 35 42.8 35C47.2 35 51.3 35.8 55.2 37.2L59.5 28.6C57.5 27.5 55.2 26.8 52.8 26.8C46.1 26.8 40.5 31.8 38.8 37.8H29.4C31.7 33.6 36.2 30.8 41.3 30.8C48.2 30.8 53.9 35.5 55.5 41.8H74.7C70.1 21.7 52.2 6.8 30.8 6.8C5.9 6.8 -14.2 26.9 -14.2 51.8C-14.2 76.7 5.9 96.8 30.8 96.8C37.2 96.8 43.7 96.2 50 95Z" fill="url(#grad-leaf-right)" />
+                <defs>
+                    <linearGradient id="grad-leaf-right" x1="0%" y1="100%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#2d5a27" stop-opacity="0.8"/>
+                        <stop offset="100%" stop-color="#143022" stop-opacity="0.9"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+
+        <div class="parallax-leaf leaf-bottom-left" data-speed="-1">
+            <svg viewBox="0 0 100 100" fill="currentColor" class="palm-leaf-svg">
+                <path d="M5,95 C15,70 40,50 90,15 C75,45 45,70 5,95 Z" fill="url(#grad-leaf-bottom)" />
+                <defs>
+                    <linearGradient id="grad-leaf-bottom" x1="0%" y1="100%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#3c7043" stop-opacity="0.75"/>
+                        <stop offset="100%" stop-color="#1b3b2b" stop-opacity="0.85"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+
+        <!-- MARCAS D'ÁGUA DE SAFARI & FLORA ULTRA-SUTIS NO FUNDO -->
+        <div class="bg-watermark watermark-paw" data-speed="0.5">
+            <!-- Patinha de Explorador Disney -->
+            <svg viewBox="0 0 100 100" fill="currentColor">
+                <path d="M50 35 C35 30 25 50 30 70 C35 85 65 85 70 70 C75 50 65 30 50 35 Z" />
+                <circle cx="23" cy="23" r="9" />
+                <circle cx="41" cy="11" r="9" />
+                <circle cx="59" cy="11" r="9" />
+                <circle cx="77" cy="23" r="9" />
+            </svg>
+        </div>
+
+        <div class="bg-watermark watermark-compass" data-speed="-0.3">
+            <!-- Bússola de Aventura -->
+            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5">
+                <circle cx="50" cy="50" r="42" />
+                <circle cx="50" cy="50" r="37" stroke-dasharray="3 3" />
+                <polygon points="50,17 56,50 50,83 44,50" fill="currentColor" />
+                <circle cx="50" cy="50" r="4" fill="currentColor" />
+            </svg>
+        </div>
+
+        <div class="bg-watermark watermark-monstera" data-speed="0.2">
+            <!-- Costela de Adão Faint -->
+            <svg viewBox="0 0 100 100" fill="currentColor">
+                <path d="M50 5C25.1 5 5 25.1 5 50C5 71.4 19.9 89.3 40 93.9V74.7C33.7 73.1 29 67.4 29 60.5C29 55.4 31.8 50.9 36 48.6V39C30 40.7 25 46.3 25 53C25 55.4 25.7 57.7 26.8 59.7L18.2 55.4C16.8 51.5 16 47.4 16 43C16 31.4 23.2 21.5 33.3 17.7L31 28.5C34.7 29.5 38 31.6 40.5 34.6V19.4C43.5 17.5 47.1 16.3 51 16.1V34.5C53.7 34.7 56.2 35.8 58.2 37.5L64.2 23.5C67.6 25.6 70.6 28.5 72.7 31.8L59.7 37.8C61.4 39.8 62.5 42.3 62.7 45H81.1C80.9 48.9 79.7 52.5 77.8 55.5V40.5C74.8 43 72.7 46.3 71.7 50L82.5 47.7C78.7 57.8 68.8 65 57.2 65C52.8 65 48.7 64.2 44.8 62.8L40.5 71.4C42.5 72.5 44.8 73.2 47.2 73.2C53.9 73.2 59.5 68.2 61.2 62.2H70.6C68.3 66.4 63.8 69.2 58.7 69.2C51.8 69.2 46.1 64.5 44.5 58.2H25.3C29.9 78.3 47.8 93.2 69.2 93.2C94.1 93.2 114.2 73.1 114.2 48.2C114.2 23.3 94.1 3.2 69.2 3.2C62.8 3.2 56.3 3.8 50 5Z" />
+            </svg>
+        </div>
+
+        <!-- CONTAINER DO CONVITE (LIMITADOR DE LARGURA DO MOBILE E CENTRALIZADO NO DESKTOP) -->
+        <div class="invitation-container">
+            
+            <!-- CABEÇALHO (LOGO MICKEY SAFARI + NOME + IDADE) -->
+            <header class="hero-header reveal-fade-up">
+                <!-- Logo Exclusivo Mickey Safari (Sem imagem pronta, feito em SVG) -->
+                <div class="mickey-safari-logo-container">
+                    <svg class="mickey-safari-logo" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Sombra Projetada do Logo -->
+                        <filter id="mickey-shadow" x="-10%" y="-10%" width="130%" height="130%">
+                            <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000" flood-opacity="0.3" />
+                        </filter>
+                        
+                        <g filter="url(#mickey-shadow)">
+                            <!-- Orelha Esquerda -->
+                            <circle cx="35" cy="48" r="23" class="mickey-ear" fill="url(#gold-grad-accent)" />
+                            <!-- Orelha Direita -->
+                            <circle cx="115" cy="48" r="23" class="mickey-ear" fill="url(#gold-grad-accent)" />
+                            <!-- Cabeça -->
+                            <circle cx="75" cy="82" r="36" class="mickey-head" fill="url(#gold-grad-accent)" />
+                            
+                            <!-- Chapéu de Safari (Estilizado) -->
+                            <!-- Base/Aba do Chapéu (Elipse curvada) -->
+                            <path d="M 28 80 C 28 73, 122 73, 122 80 C 122 87, 28 87, 28 80 Z" class="hat-brim" fill="url(#wood-grad)" stroke="#AA7C11" stroke-width="1.5" />
+                            <!-- Copa do Chapéu (Cúpula arredondada) -->
+                            <path d="M 46 76 C 46 48, 104 48, 104 76 Z" class="hat-dome" fill="url(#wood-grad-light)" stroke="#AA7C11" stroke-width="1.5" />
+                            <!-- Faixa do Chapéu -->
+                            <path d="M 46 72 C 60 70, 90 70, 104 72 L 104 76 C 90 74, 60 74, 46 76 Z" class="hat-ribbon" fill="#143022" />
+                            <!-- Detalhe da Faixa (Fivela de Ouro) -->
+                            <rect x="71" y="70" width="8" height="6" rx="1.5" class="hat-buckle" fill="url(#gold-grad)" stroke="#FFE082" stroke-width="0.5" />
+                        </g>
+
+                        <!-- Definições de Gradientes do Logo -->
+                        <defs>
+                            <linearGradient id="gold-grad-accent" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#1b3b2b" />
+                                <stop offset="100%" stop-color="#0f2219" />
+                            </linearGradient>
+                            <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#FFE082" />
+                                <stop offset="50%" stop-color="#C5A059" />
+                                <stop offset="100%" stop-color="#AA7C11" />
+                            </linearGradient>
+                            <linearGradient id="wood-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#A0522D" />
+                                <stop offset="50%" stop-color="#8B5A2B" />
+                                <stop offset="100%" stop-color="#5C3818" />
+                            </linearGradient>
+                            <linearGradient id="wood-grad-light" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#CD853F" />
+                                <stop offset="100%" stop-color="#8B5A2B" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <!-- Moldura decorativa em volta do logo -->
+                    <div class="logo-magical-glow"></div>
+                </div>
+
+                <!-- Nome Centralizado com Estilo Mágico Disney -->
+                <div class="name-container">
+                    <h1 class="main-title">JOAQUIM</h1>
+                    <div class="title-underline">
+                        <svg viewBox="0 0 100 10" width="100%" height="100%" preserveAspectRatio="none">
+                            <path d="M0,5 Q50,0 100,5" stroke="url(#gold-grad)" stroke-width="3" fill="none" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Idade em Capsula Elegante 3D -->
+                <div class="age-badge-container">
+                    <span class="age-badge">2 ANOS</span>
+                </div>
+            </header>
+
+            <!-- APRESENTAÇÃO / CHAMADA -->
+            <section class="invitation-intro reveal-fade-up">
+                <p class="adventure-call">Uma incrível expedição foi agendada e você é o nosso explorador especial! Venha desvendar os mistérios do Safari Disney no aniversário de 2 anos do Joaquim.</p>
+            </section>
+
+            <!-- SEÇÃO DE INFORMAÇÕES (CARDS GLASSMORPHISM) -->
+            <section class="info-section" id="info-section">
+                <!-- CARD DATA -->
+                <div class="info-card reveal-slide-left" id="card-date">
+                    <div class="card-inner">
+                        <div class="card-icon-container">
+                            <!-- SVG Calendário Dourado -->
+                            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                <line x1="16" y1="2" x2="16" y2="6" />
+                                <line x1="8" y1="2" x2="8" y2="6" />
+                                <line x1="3" y1="10" x2="21" y2="10" />
+                            </svg>
+                        </div>
+                        <div class="card-details">
+                            <span class="card-label">DATA</span>
+                            <h3 class="card-value">Dia 26 de setembro</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD HORÁRIO -->
+                <div class="info-card reveal-slide-right" id="card-time">
+                    <div class="card-inner">
+                        <div class="card-icon-container">
+                            <!-- SVG Relógio Dourado -->
+                            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <polyline points="12 6 12 12 16 14" />
+                            </svg>
+                        </div>
+                        <div class="card-details">
+                            <span class="card-label">HORÁRIO</span>
+                            <h3 class="card-value">12h às 16h</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD LOCAL -->
+                <div class="info-card reveal-slide-left" id="card-venue">
+                    <div class="card-inner">
+                        <div class="card-icon-container">
+                            <!-- SVG Balão / Pin de aventura -->
+                            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+                                <circle cx="12" cy="9" r="3" />
+                            </svg>
+                        </div>
+                        <div class="card-details">
+                            <span class="card-label">BUFFET</span>
+                            <h3 class="card-value">Buffet B de Balão</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD ENDEREÇO -->
+                <div class="info-card reveal-slide-right" id="card-address">
+                    <div class="card-inner">
+                        <div class="card-icon-container">
+                            <!-- SVG Mapa Bússola -->
+                            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
+                                <line x1="9" y1="3" x2="9" y2="18" />
+                                <line x1="15" y1="6" x2="15" y2="21" />
+                            </svg>
+                        </div>
+                        <div class="card-details">
+                            <span class="card-label">ENDEREÇO</span>
+                            <p class="card-address-text">Av. Antônio e Helena Zerrener, 797 - Vila Tibério, Ribeirão Preto - SP, 14055-010</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD RESTRIÇÃO / OBSERVAÇÃO -->
+                <div class="info-card info-card-warning reveal-zoom" id="card-restriction">
+                    <div class="card-inner">
+                        <div class="card-icon-container warning-icon-container">
+                            <!-- SVG Alerta Especial -->
+                            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                                <line x1="12" y1="9" x2="12" y2="13" />
+                                <line x1="12" y1="17" x2="12.01" y2="17" />
+                            </svg>
+                        </div>
+                        <div class="card-details">
+                            <span class="card-label warning-label">AVISO IMPORTANTE</span>
+                            <p class="card-warning-text">Obs.: NÃO trazer bebida alcoólica</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEÇÃO DE LOCALIZAÇÃO (MAPA / AÇÃO) -->
+            <section class="location-section reveal-fade-up" id="location-section">
+                <h2 class="section-title">Local da Aventura</h2>
+                
+                <p class="location-phrase">Clique abaixo para encontrar o caminho da aventura!</p>
+                
+                <!-- Botão de Localização -->
+                <a href="https://maps.google.com/?q=Av.+Antônio+e+Helena+Zerrener,+797+-+Vila+Tibério,+Ribeirão+Preto+-+SP" target="_blank" rel="noopener noreferrer" class="btn btn-location">
+                    <span class="btn-ripple"></span>
+                    <!-- SVG Bússola/Localização -->
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10" />
+                        <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+                    </svg>
+                    Ver Localização
+                </a>
+            </section>
+
+            <!-- SEÇÃO RSVP (CONFIRMAÇÃO) -->
+            <section class="rsvp-section reveal-fade-up" id="rsvp-section">
+                <!-- Moldura Estilizada Dourada do RSVP -->
+                <div class="rsvp-border-decoration"></div>
+                
+                <h2 class="rsvp-title">Garanta o seu passaporte!</h2>
+                <p class="rsvp-phrase">Sua presença tornará nossa expedição ainda mais mágica. Confirme sua presença pelo WhatsApp.</p>
+                
+                <!-- Botão Confirmar Presença -->
+                <a href="#" id="whatsapp-rsvp-btn" target="_blank" rel="noopener noreferrer" class="btn btn-rsvp">
+                    <span class="btn-ripple"></span>
+                    <span class="glow-effect"></span>
+                    <!-- SVG WhatsApp Moderno -->
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.262 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.739-1.456L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.97C16.579 1.971 14.113.944 11.487.944c-5.442 0-9.866 4.372-9.87 9.802 0 1.698.455 3.356 1.32 4.822L1.87 20.527l4.777-1.373zm11.233-6.046c-.3-.15-1.774-.875-2.048-.975-.274-.1-.474-.15-.674.15-.2.3-.775.975-.95 1.175-.175.2-.35.225-.65.075-.3-.15-1.267-.467-2.413-1.49-1.053-.94-1.764-2.102-1.97-2.455-.206-.353-.022-.544.153-.718.157-.156.3-.35.45-.525.15-.175.2-.3.3-.5.1-.2.05-.375-.025-.525-.075-.15-.674-1.625-.924-2.225-.244-.588-.493-.508-.674-.517-.175-.008-.375-.01-.575-.01-.2 0-.525.075-.8.375-.275.3-1.05 1.025-1.05 2.5 0 1.475 1.075 2.898 1.225 3.098.15.2 2.115 3.23 5.125 4.53.715.309 1.274.494 1.71.633.716.228 1.368.196 1.883.119.574-.085 1.774-.725 2.023-1.425.25-.7.25-1.3.175-1.425-.075-.125-.275-.2-.575-.35z" />
+                    </svg>
+                    Confirmar Presença
+                </a>
+            </section>
+
+            <!-- FOOTER COM MENSAGEM FINAL -->
+            <footer class="safari-footer reveal-fade-up">
+                <div class="footer-divider">
+                    <svg viewBox="0 0 100 20" width="80" height="20" class="safari-footprints">
+                        <!-- Pegadas de animais estilizadas (Safari) -->
+                        <circle cx="20" cy="10" r="3" fill="#C5A059" opacity="0.6"/>
+                        <circle cx="28" cy="6" r="2" fill="#C5A059" opacity="0.6"/>
+                        <circle cx="34" cy="7" r="2" fill="#C5A059" opacity="0.6"/>
+                        <circle cx="38" cy="11" r="2.5" fill="#C5A059" opacity="0.6"/>
+                        
+                        <circle cx="62" cy="10" r="3" fill="#C5A059" opacity="0.6"/>
+                        <circle cx="70" cy="14" r="2" fill="#C5A059" opacity="0.6"/>
+                        <circle cx="76" cy="13" r="2" fill="#C5A059" opacity="0.6"/>
+                        <circle cx="80" cy="9" r="2.5" fill="#C5A059" opacity="0.6"/>
+                    </svg>
+                </div>
+                <p class="footer-msg">Esperamos você para essa grande aventura!</p>
+                <p class="footer-sub">Família do Joaquim &copy; 2026</p>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- Scripts do Sistema -->
+    <script src="script.js"></script>
+</body>
+</html>

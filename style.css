@@ -1,0 +1,930 @@
+/* 
+   SYSTEM DESIGN SYSTEM & CONFIGURATIONS
+   Convite Premium Disney Safari - Joaquim 2 Anos
+   Desenvolvido com Mobile-First e Pure CSS
+*/
+
+/* 1. VARIÁVEIS DO TEMA E DESIGN TOKENS */
+:root {
+    /* Paleta HSL Cores Naturais & Premium - TEMA ESCURO (Jungle Night Premium) */
+    --forest-dark: hsl(38, 30%, 94%);        /* Bege Seda Claro para Leitura Principal */
+    --forest-medium: hsl(38, 20%, 82%);      /* Bege Ouro Secundário para Endereço/Cards */
+    --forest-light: hsl(145, 12%, 68%);      /* Verde Oliva Suave para Parágrafos */
+    
+    --beige-light: hsl(145, 32%, 7%);        /* Verde Floresta Noturno Profundo */
+    --beige-medium: hsl(145, 24%, 11%);      /* Verde Escuro Intermediário */
+    --beige-dark: hsl(145, 20%, 16%);        /* Sombra/Detalhes Escuros */
+    
+    --gold-light: #FFE082;                  /* Dourado Brilho */
+    --gold-medium: #C5A059;                 /* Dourado Médio Ouro */
+    --gold-dark: #AA7C11;                   /* Dourado Profundo Sombra */
+    
+    --warning-red: #ff8a65;                  /* Coral Coral Dourado para legibilidade no escuro */
+    --warning-bg: rgba(255, 110, 64, 0.08); /* Fundo sutil de aviso */
+
+    /* Gradientes */
+    --gold-gradient: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-medium) 50%, var(--gold-dark) 100%);
+    --forest-gradient: linear-gradient(135deg, hsl(145, 35%, 9%) 0%, hsl(145, 25%, 5%) 100%);
+    --glass-bg: rgba(14, 30, 22, 0.65);      /* Glassmorphism Escuro Premium */
+    --glass-border: rgba(197, 160, 89, 0.16); /* Borda Dourada Ultra Fina */
+
+    /* Fontes */
+    --font-title: 'Cinzel', serif;
+    --font-magic: 'Cinzel Decorative', serif;
+    --font-body: 'Jost', sans-serif;
+
+    /* Sombras e Efeitos */
+    --shadow-premium: 0 12px 40px -10px rgba(0, 0, 0, 0.55);
+    --shadow-glow: 0 0 25px rgba(197, 160, 89, 0.25);
+    --transition-premium: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* 2. RESET GLOBAL E DEFINIÇÕES BÁSICAS */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+    font-family: var(--font-body);
+    background-color: var(--beige-light);
+    /* Efeito de Iluminação Radial Superior para Profundidade Visual */
+    background-image: radial-gradient(circle at 50% 20%, hsl(145, 25%, 12%) 0%, var(--beige-light) 75%);
+    color: var(--forest-dark);
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+body.loading {
+    overflow: hidden; /* Trava scroll durante a intro */
+}
+
+/* Efeito de Textura Rústica (Gold Dust) no Fundo Geral */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(rgba(197, 160, 89, 0.04) 25%, transparent 26%), 
+                      radial-gradient(rgba(197, 160, 89, 0.04) 25%, transparent 26%);
+    background-size: 4px 4px;
+    background-position: 0 0, 2px 2px;
+    opacity: 0.2;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* 3. TELA DE INTRODUÇÃO CINEMATOGRÁFICA */
+.intro-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--forest-gradient);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1),
+                visibility 1.2s cubic-bezier(0.25, 1, 0.5, 1),
+                transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Quando carregado, desfaz a intro com zoom cinematográfico e fade */
+.intro-screen.fade-out {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.05);
+}
+
+/* Iluminação de fundo dourada na intro */
+.intro-bg-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 50%, rgba(197, 160, 89, 0.16) 0%, rgba(0, 0, 0, 0) 70%);
+    pointer-events: none;
+}
+
+/* Folhas da intro */
+.intro-leaf {
+    position: absolute;
+    width: 180px;
+    color: var(--forest-light);
+    opacity: 0.12;
+    filter: blur(2px);
+    pointer-events: none;
+}
+.intro-leaf-left {
+    bottom: -20px;
+    left: -40px;
+    transform: rotate(20deg);
+    animation: floatingLeaf 8s ease-in-out infinite;
+}
+.intro-leaf-right {
+    top: -20px;
+    right: -40px;
+    transform: rotate(-30deg) scaleX(-1);
+    animation: floatingLeaf 9s ease-in-out infinite alternate;
+}
+
+@keyframes floatingLeaf {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(4deg); }
+}
+
+/* Elemento Central da Intro: Letra "J" */
+.intro-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    z-index: 2;
+}
+
+.magical-letter-container {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.magical-letter {
+    font-family: var(--font-magic);
+    font-size: 9rem;
+    font-weight: 700;
+    line-height: 1;
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 15px rgba(255, 224, 130, 0.6));
+    animation: letterBreath 3s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+    z-index: 2;
+}
+
+/* Glow mágico pulsante atrás da letra J */
+.letter-glow {
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    background: radial-gradient(circle, rgba(255, 224, 130, 0.25) 0%, rgba(0, 0, 0, 0) 70%);
+    filter: blur(10px);
+    animation: glowPulse 3s ease-in-out infinite alternate;
+    z-index: 1;
+}
+
+@keyframes letterBreath {
+    0% { transform: scale(0.95); filter: drop-shadow(0 0 10px rgba(255, 224, 130, 0.4)); }
+    100% { transform: scale(1.05); filter: drop-shadow(0 0 25px rgba(255, 224, 130, 0.8)); }
+}
+@keyframes glowPulse {
+    0% { transform: scale(0.9); opacity: 0.5; }
+    100% { transform: scale(1.2); opacity: 1; }
+}
+
+.intro-tagline {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 400;
+    letter-spacing: 3px;
+    color: var(--forest-medium);
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeInUpText 1.5s ease forwards 0.5s;
+    margin-bottom: 2.5rem;
+}
+
+@keyframes fadeInUpText {
+    to { opacity: 0.8; transform: translateY(0); }
+    from { opacity: 0; transform: translateY(15px); }
+}
+
+/* Loading Barra Sophistiqué */
+.loader-container {
+    width: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    animation: fadeInUpText 1.5s ease forwards 0.8s;
+}
+
+.loader-track {
+    width: 100%;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 5px;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 0.6rem;
+}
+
+.loader-bar {
+    width: 0%;
+    height: 100%;
+    background: var(--gold-gradient);
+    border-radius: 5px;
+    transition: width 0.1s linear;
+    box-shadow: 0 0 8px var(--gold-light);
+}
+
+.loader-percentage {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: var(--gold-medium);
+}
+
+/* 4. CONTEÚDO PRINCIPAL E PARALLAX DECORATIVO */
+.main-content {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+}
+
+.main-content:not(.hidden) {
+    opacity: 1;
+}
+
+.main-content.hidden {
+    display: none;
+}
+
+/* Folhas Decorativas Laterais com Parallax (Em segundo plano suavizado) */
+.parallax-leaf {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1; /* Pushed below main content grid (which is z-index 3/5) */
+    filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.4));
+    will-change: transform;
+}
+
+.leaf-top-left {
+    top: -90px;           /* Pushed further back up */
+    left: -85px;          /* Pushed further left out of boundary */
+    width: 155px;          /* Rescaled for better top-left fit */
+    opacity: 0.16;         /* Blended beautifully as a dark background watermark */
+    transform-origin: top left;
+    animation: gentleBreezeLeft 12s ease-in-out infinite alternate;
+}
+
+.leaf-mid-right {
+    top: 38%;
+    right: -60px;
+    width: 135px;
+    opacity: 0.15;
+    transform-origin: top right;
+    animation: gentleBreezeRight 15s ease-in-out infinite alternate;
+}
+
+.leaf-bottom-left {
+    bottom: 8%;
+    left: -50px;
+    width: 115px;
+    opacity: 0.14;
+    transform-origin: bottom left;
+    animation: gentleBreezeLeft 10s ease-in-out infinite alternate;
+}
+
+@keyframes gentleBreezeLeft {
+    0% { transform: rotate(0deg) scale(1); }
+    100% { transform: rotate(6deg) scale(1.03); }
+}
+@keyframes gentleBreezeRight {
+    0% { transform: rotate(0deg) scale(1) scaleX(-1); }
+    100% { transform: rotate(-8deg) scale(1.05) scaleX(-1); }
+}
+
+
+/* Marcas D'água Safari e Flora no Fundo */
+.bg-watermark {
+    position: absolute;
+    pointer-events: none;
+    color: var(--gold-medium);
+    opacity: 0.035;             /* Ultra-sutil (3.5% de opacidade) para textura suave */
+    z-index: 0;                /* Atrás de todo o contêiner do convite */
+    will-change: transform;
+}
+
+.watermark-paw {
+    top: 22%;
+    left: 4%;
+    width: 85px;
+    transform: rotate(-18deg);
+}
+
+.watermark-compass {
+    top: 56%;
+    right: 5%;
+    width: 95px;
+    transform: rotate(15deg);
+}
+
+.watermark-monstera {
+    bottom: 22%;
+    left: 6%;
+    width: 105px;
+    transform: rotate(35deg);
+}
+
+/* 5. ESTRUTURA DO CONVITE (INVITATION CONTAINER) */
+.invitation-container {
+    width: 100%;
+    max-width: 480px; /* Limitador perfeito para Mobile */
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 4rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 3;
+}
+
+/* 6. CABEÇALHO HERO (HERO HEADER) */
+.hero-header {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 2.5rem;
+    position: relative;
+}
+
+.mickey-safari-logo-container {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin-bottom: 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.mickey-safari-logo {
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.mickey-safari-logo:hover {
+    transform: translateY(-4px) scale(1.03);
+}
+
+.logo-magical-glow {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, rgba(197, 160, 89, 0.18) 0%, rgba(0, 0, 0, 0) 70%);
+    filter: blur(8px);
+    z-index: 1;
+    animation: logoGlowPulse 4s ease-in-out infinite alternate;
+}
+
+@keyframes logoGlowPulse {
+    0% { transform: scale(0.9); opacity: 0.6; }
+    100% { transform: scale(1.15); opacity: 1; }
+}
+
+.name-container {
+    position: relative;
+    margin-bottom: 1rem;
+    width: 100%;
+}
+
+.main-title {
+    font-family: var(--font-title);
+    font-size: 3.2rem;
+    font-weight: 800;
+    letter-spacing: 4px;
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 4px rgba(20, 48, 34, 0.15));
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.title-underline {
+    width: 180px;
+    height: 8px;
+    margin: 0.2rem auto 0;
+    opacity: 0.8;
+}
+
+/* Badge de Idade em 3D Premium */
+.age-badge-container {
+    margin-top: 0.6rem;
+}
+
+.age-badge {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--beige-light);
+    background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest-medium) 100%);
+    padding: 0.5rem 2rem;
+    border-radius: 50px;
+    border: 1.5px solid var(--gold-medium);
+    box-shadow: 0 6px 15px -4px rgba(20, 48, 34, 0.3), 
+                inset 0 1px 2px rgba(255, 255, 255, 0.2);
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+}
+
+.age-badge::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 30%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.15) 50%, rgba(255, 255, 255, 0) 100%);
+    transform: skewX(-25deg);
+    animation: shineEffect 4s ease-in-out infinite;
+}
+
+@keyframes shineEffect {
+    0% { left: -50%; }
+    30%, 100% { left: 150%; }
+}
+
+/* 7. INTRODUÇÃO DA JORNADA */
+.invitation-intro {
+    width: 100%;
+    text-align: center;
+    padding: 0 0.75rem;
+    margin-bottom: 2rem;
+}
+
+.adventure-call {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--forest-medium); /* Alterado de forest-light para forest-medium (bege ouro seda) para contraste ideal */
+}
+
+/* 8. CARDS DE INFORMAÇÃO (GLASSMORPHISM) */
+.info-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-bottom: 3rem;
+}
+
+.info-card {
+    width: 100%;
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 20px;
+    border: 1.5px solid var(--glass-border);
+    box-shadow: var(--shadow-premium);
+    overflow: hidden;
+    transition: var(--transition-premium);
+}
+
+/* Hover suave em desktop e clique interativo em mobile */
+.info-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(197, 160, 89, 0.4);
+    box-shadow: 0 15px 45px -10px rgba(20, 48, 34, 0.18);
+}
+
+.card-inner {
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+.card-icon-container {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(197, 160, 89, 0.08);
+    border: 1px solid rgba(197, 160, 89, 0.25);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--gold-medium);
+    flex-shrink: 0;
+    transition: var(--transition-premium);
+}
+
+.info-card:hover .card-icon-container {
+    background: rgba(197, 160, 89, 0.15);
+    color: var(--gold-dark);
+    transform: scale(1.05);
+}
+
+.card-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.card-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.card-label {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--gold-medium);
+    text-transform: uppercase;
+    margin-bottom: 2px;
+}
+
+.card-value {
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--forest-dark);
+}
+
+.card-address-text {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--forest-medium);
+}
+
+/* Card Especial de Aviso (Alerta com Restrição) */
+.info-card-warning {
+    background: var(--warning-bg);
+    border-color: rgba(212, 175, 55, 0.25);
+    position: relative;
+    overflow: hidden;
+}
+
+.info-card-warning::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 4px;
+    background: var(--gold-gradient);
+}
+
+.warning-icon-container {
+    background: rgba(170, 124, 17, 0.06) !important;
+    border-color: rgba(170, 124, 17, 0.2) !important;
+    color: var(--gold-dark) !important;
+}
+
+.warning-label {
+    color: var(--gold-dark) !important;
+}
+
+.card-warning-text {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--warning-red);
+}
+
+/* 9. SEÇÃO LOCAL DA AVENTURA */
+.location-section {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.section-title {
+    font-family: var(--font-title);
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+}
+
+.location-phrase {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: var(--forest-medium); /* Alterado de forest-light para forest-medium para melhor nitidez */
+    font-style: italic;
+    margin-bottom: 1.5rem;
+}
+
+/* 10. ESTILIZAÇÃO DOS BOTÕES PREMIUM */
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.8rem;
+    text-decoration: none;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 1px;
+    border-radius: 50px;
+    padding: 1.1rem 2.2rem;
+    width: 100%;
+    max-width: 320px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: var(--transition-premium);
+    box-shadow: 0 8px 25px rgba(20, 48, 34, 0.15);
+}
+
+.btn-icon {
+    width: 20px;
+    height: 20px;
+}
+
+/* Ripple de Click e Toque */
+.btn-ripple {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: rgba(255, 255, 255, 0.2);
+    opacity: 0;
+    transform: scale(1);
+    transition: transform 0.5s ease, opacity 0.5s ease;
+    pointer-events: none;
+}
+.btn:active .btn-ripple {
+    opacity: 1;
+    transform: scale(0);
+    transition: 0s;
+}
+
+/* Botão Localização (Madeira/Gold) */
+.btn-location {
+    background: var(--forest-gradient);
+    border: 1.5px solid var(--gold-medium);
+    color: var(--gold-light);
+}
+
+.btn-location:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(20, 48, 34, 0.25);
+    color: #fff;
+    border-color: #fff;
+}
+
+/* 11. SEÇÃO RSVP COM DESIGN RÚSTICO DE LUXO */
+.rsvp-section {
+    width: 100%;
+    background: var(--forest-gradient);
+    border: 2px solid var(--gold-medium);
+    border-radius: 24px;
+    padding: 2.2rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 20px 45px rgba(20, 48, 34, 0.28);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 3.5rem;
+}
+
+/* Linha dourada decorativa interna */
+.rsvp-border-decoration {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    border: 1px dashed rgba(197, 160, 89, 0.3);
+    border-radius: 18px;
+    pointer-events: none;
+}
+
+.rsvp-title {
+    font-family: var(--font-title);
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--gold-light);
+    margin-bottom: 0.8rem;
+    text-transform: uppercase;
+}
+
+.rsvp-phrase {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 400; /* Levemente mais encorpada */
+    line-height: 1.55;
+    color: var(--forest-dark); /* Alterado de beige-medium (quase preto) para forest-dark (bege seda brilhante!) */
+    margin-bottom: 1.8rem;
+}
+
+/* Botão Confirmar Presença (Glow Animado e Pulsante) */
+.btn-rsvp {
+    background: var(--gold-gradient);
+    color: var(--forest-dark);
+    box-shadow: 0 8px 30px rgba(170, 124, 17, 0.35);
+    animation: glowPulseBtn 3s infinite alternate;
+}
+
+.btn-rsvp:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 35px rgba(170, 124, 17, 0.55), 
+                0 0 15px rgba(255, 224, 130, 0.4);
+}
+
+@keyframes glowPulseBtn {
+    0% { box-shadow: 0 8px 25px rgba(170, 124, 17, 0.3), 0 0 0 rgba(255, 224, 130, 0); }
+    100% { box-shadow: 0 8px 30px rgba(170, 124, 17, 0.5), 0 0 15px rgba(255, 224, 130, 0.3); }
+}
+
+/* 12. RODAPÉ SAFARI */
+.safari-footer {
+    width: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.footer-divider {
+    margin-bottom: 0.5rem;
+}
+
+.safari-footprints {
+    width: 80px;
+    height: 20px;
+}
+
+.footer-msg {
+    font-family: var(--font-title);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--forest-medium);
+    letter-spacing: 1px;
+}
+
+.footer-sub {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--gold-medium);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* 13. ANIMAÇÕES DE REVELAÇÃO (SCROLL REVEAL VIA JS OBSERVER) */
+.reveal-fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s cubic-bezier(0.25, 1, 0.5, 1),
+                transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.reveal-fade-in {
+    opacity: 0;
+    transition: opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.reveal-zoom {
+    opacity: 0;
+    transform: scale(0.92);
+    transition: opacity 1s cubic-bezier(0.25, 1, 0.5, 1),
+                transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.reveal-slide-left {
+    opacity: 0;
+    transform: translateX(-35px);
+    transition: opacity 1s cubic-bezier(0.25, 1, 0.5, 1),
+                transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.reveal-slide-right {
+    opacity: 0;
+    transform: translateX(35px);
+    transition: opacity 1s cubic-bezier(0.25, 1, 0.5, 1),
+                transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Estado Ativado (quando visível no Observer) */
+.reveal-fade-up.active,
+.reveal-fade-in.active,
+.reveal-zoom.active,
+.reveal-slide-left.active,
+.reveal-slide-right.active {
+    opacity: 1;
+    transform: translate(0) scale(1);
+}
+
+/* 14. RESPONSIVIDADE E ADAPTAÇÃO PARA DESKTOP */
+@media (min-width: 768px) {
+    /* Layout Adaptativo para Desktop */
+    .invitation-container {
+        max-width: 680px; /* Alarga no desktop para respirar mais */
+        padding: 4rem 3rem 6rem 3rem;
+        background: rgba(255, 255, 255, 0.35);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        border-radius: 40px;
+        box-shadow: 0 30px 80px rgba(20, 48, 34, 0.08);
+        margin: 3rem auto;
+    }
+    
+    /* Afasta as folhas no desktop para as laterais */
+    .leaf-top-left {
+        width: 250px;
+        left: -120px;
+        top: -60px;
+    }
+    .leaf-mid-right {
+        width: 230px;
+        right: -100px;
+    }
+    .leaf-bottom-left {
+        width: 200px;
+        left: -80px;
+    }
+
+    .main-title {
+        font-size: 4.5rem; /* Nome maior no desktop */
+    }
+
+    .adventure-call {
+        font-size: 1.2rem;
+        padding: 0 1.5rem;
+    }
+
+    /* Cards em Grid Duplo no Desktop */
+    .info-section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+    }
+
+    /* Card de aviso ocupa largura total */
+    .info-card-warning {
+        grid-column: span 2;
+    }
+
+    .card-inner {
+        padding: 1.5rem;
+    }
+
+    .rsvp-section {
+        padding: 3rem 2.5rem;
+    }
+
+    .rsvp-title {
+        font-size: 1.7rem;
+    }
+    
+    .rsvp-phrase {
+        font-size: 1.05rem;
+    }
+}
+
+/* Ajustes de escala em telas muito pequenas (ex: iPhone SE / 320px) */
+@media (max-width: 350px) {
+    .main-title {
+        font-size: 2.6rem;
+    }
+    
+    .age-badge {
+        padding: 0.4rem 1.5rem;
+        font-size: 0.85rem;
+    }
+    
+    .card-value {
+        font-size: 1.05rem;
+    }
+}
